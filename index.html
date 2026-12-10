@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Tasks</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="title-row">
+        <h1>Tasks</h1>
+        <span id="sync" class="sync"></span>
+        <button id="refresh" class="icon-btn" aria-label="Refresh">
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" /></svg>
+        </button>
+      </div>
+      <div id="demo" class="demo" hidden>Preview with sample tasks. Open it from the bot to see your own.</div>
+      <div class="stats">
+        <div class="stat"><b id="st-open">0</b><span>Open</span></div>
+        <div class="stat late"><b id="st-late">0</b><span>Overdue</span></div>
+        <div class="stat good"><b id="st-done">0</b><span>Done, 7 days</span></div>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="q" type="search" placeholder="Search tasks" autocomplete="off">
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="today" class="on">Today</button>
+        <button data-tab="all">All open</button>
+        <button data-tab="done">Closed</button>
+      </nav>
+    </header>
+
+    <main id="list" class="list"></main>
+
+    <button id="add" class="fab" aria-label="New task">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+    </button>
+  </div>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <section id="sheet" class="sheet" hidden aria-modal="true" role="dialog">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <h2 id="sheet-title">Task</h2>
+      <span id="sheet-status" class="pill"></span>
+    </div>
+
+    <label class="field">
+      <span>Task</span>
+      <textarea id="f-task" rows="2" placeholder="What needs to be done?"></textarea>
+    </label>
+
+    <label class="field">
+      <span>Deadline</span>
+      <input id="f-deadline" type="datetime-local">
+    </label>
+    <div class="chips">
+      <button data-quick="d1">+1 day</button>
+      <button data-quick="tm">Morning 10 AM</button>
+      <button data-quick="nw">Next week</button>
+      <button data-quick="clear">No deadline</button>
+    </div>
+
+    <div class="field">
+      <span>Priority</span>
+      <div class="seg" id="f-prio">
+        <button data-p="High"><i class="dot high"></i>High</button>
+        <button data-p="Medium"><i class="dot medium"></i>Medium</button>
+        <button data-p="Low"><i class="dot low"></i>Low</button>
+      </div>
+    </div>
+
+    <label class="field">
+      <span>Notes</span>
+      <textarea id="f-notes" rows="3" placeholder="Optional"></textarea>
+    </label>
+
+    <p id="f-meta" class="meta-line"></p>
+
+    <div class="actions">
+      <button id="save" class="primary">Save</button>
+      <div class="row" id="status-actions">
+        <button id="done" class="soft good">Mark done</button>
+        <button id="cancel" class="soft bad">Cancel task</button>
+        <button id="reopen" class="soft">Reopen</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
