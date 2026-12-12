@@ -126,6 +126,7 @@ h1 { font-size: 26px; margin: 0; flex: 1; letter-spacing: -0.02em; }
 .soft { flex: 1; padding: 11px; border-radius: 12px; background: var(--bg); font-weight: 600; }
 .soft.good { color: var(--good); }
 .soft.bad { color: var(--bad); }
+.soft.wa { color: #1fa855; width: 100%; }
 
 .toast {
   position: fixed; left: 50%; transform: translateX(-50%);

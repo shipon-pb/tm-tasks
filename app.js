@@ -225,6 +225,7 @@ function openSheet(task) {
   $('#done').hidden = closed;
   $('#cancel').hidden = closed;
   $('#reopen').hidden = !closed;
+  $('#wa').hidden = !(task && !closed && (task.assignee || /^delegated$/i.test(task.type || '')));
   const bits = [];
   if (task) bits.push(task.id);
   const c = task && parse(task.created);
@@ -311,6 +312,18 @@ async function setStatus(id, status) {
   if (ok && status !== 'Not Started') toast(status === 'Done' ? 'Marked done' : 'Task cancelled', 'Undo', () => setStatus(id, 'Not Started'));
 }
 
+/* WhatsApp opens with the message ready; you pick the contact there. */
+function askOnWhatsApp(id) {
+  const t = find(id);
+  if (!t) return;
+  const d = parse(t.deadline);
+  let msg = '\u0986\u09b8\u09b8\u09be\u09b2\u09be\u09ae\u09c1 \u0986\u09b2\u09be\u0987\u0995\u09c1\u09ae' + (t.assignee ? ' ' + t.assignee : '') + ', "' + t.task + '" \u0995\u09be\u099c\u099f\u09be\u09b0 \u0986\u09aa\u09a1\u09c7\u099f \u099c\u09be\u09a8\u09be\u09ac\u09c7\u09a8 \u09aa\u09cd\u09b2\u09bf\u099c?';
+  if (d) msg += ' Deadline: ' + when(d) + '.';
+  msg += ' \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6\u0964';
+  const url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  if (tg && tg.openLink) tg.openLink(url); else window.open(url, '_blank');
+}
+
 /* ---------------- small UI bits ---------------- */
 let toastTimer;
 function toast(msg, actionLabel, action) {
@@ -350,6 +363,7 @@ $('#save').addEventListener('click', save);
 $('#done').addEventListener('click', () => setStatus(state.editing, 'Done'));
 $('#cancel').addEventListener('click', () => setStatus(state.editing, 'Cancelled'));
 $('#reopen').addEventListener('click', () => setStatus(state.editing, 'Not Started'));
+$('#wa').addEventListener('click', () => askOnWhatsApp(state.editing));
 $('#f-prio').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setPrio(b.dataset.p); haptic('select'); } });
 document.querySelector('.chips').addEventListener('click', (e) => {
   const b = e.target.closest('button');
